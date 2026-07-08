@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ofertas que valem ouro · Curadoria de Criativos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="wrap">
+    <p class="eyebrow"><span class="dot"></span> CURADORIA DE CRIATIVOS VENCEDORES</p>
+    <h1 class="title">Ofertas que valem <em>ouro.</em></h1>
+
+    <nav id="tabs" class="tabs"></nav>
+
+    <div class="toolbar">
+      <input id="search" class="search" placeholder="Buscar por nome ou ID…" />
+      <button id="sortBtn" class="btn ghost" title="Ordenar">↓ Mais recentes</button>
+      <button id="installBtn" class="btn dark">⬇ Instalar Extensão</button>
+      <button id="shareBtn" class="btn lime-outline">Compartilhar</button>
+      <button id="newBtn" class="btn dark">+ Nova oferta</button>
+    </div>
+
+    <div id="flash" class="flash hidden"></div>
+    <section id="grid" class="grid"></section>
+    <div id="empty" class="empty hidden">Nenhuma oferta ainda. Clique em <b>+ Nova oferta</b> para começar.</div>
+  </main>
+
+  <!-- Modal Nova/Editar oferta -->
+  <div id="modal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-eyebrow"><span class="dot"></span> OFERTA MINERADA</span>
+        <button id="modalClose" class="modal-x">×</button>
+      </div>
+      <h2 class="modal-title" id="modalTitle">Nova oferta</h2>
+      <div class="modal-grid">
+        <label>Nome da oferta
+          <input id="fName" placeholder="Ex: Sala Pronta" />
+        </label>
+        <label>URL da Biblioteca Meta
+          <input id="fUrl" placeholder="https://www.facebook.com/ads/library/?...view_all_page_id=..." />
+        </label>
+        <label>Resultados inicial
+          <input id="fResults" type="number" min="0" placeholder="Ex: 9" />
+        </label>
+        <label>Há quantos dias a oferta está rodando?
+          <input id="fDays" type="number" min="0" placeholder="Ex: 11" />
+        </label>
+      </div>
+      <p class="modal-note">Cole a <b>URL da Biblioteca Meta</b> e clique em Salvar — a extensão puxa automaticamente a imagem, os dias no ar e a quantidade de anúncios. (Requer a extensão instalada.)</p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn light">Cancelar</button>
+        <button id="modalSave" class="btn dark">Salvar oferta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal +Hoje -->
+  <div id="todayModal" class="modal-bg hidden">
+    <div class="modal small">
+      <h2 class="modal-title">Medição de hoje</h2>
+      <label class="block">Quantos anúncios ativos a oferta tem hoje?
+        <input id="tValue" type="number" min="0" placeholder="Ex: 12" />
+      </label>
+      <div class="modal-actions">
+        <button id="todayCancel" class="btn light">Cancelar</button>
+        <button id="todaySave" class="btn dark">Registrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Instalar Extensão -->
+  <div id="installModal" class="modal-bg hidden">
+    <div class="modal small">
+      <div class="modal-head">
+        <span class="modal-eyebrow"><span class="dot"></span> EXTENSÃO NECESSÁRIA</span>
+        <button id="installX" class="modal-x">×</button>
+      </div>
+      <h2 class="modal-title">Instalar a extensão</h2>
+      <p class="modal-note" style="margin-top:0">A extensão é o que permite puxar os dados da Biblioteca Meta (imagem, dias e anúncios ativos) automaticamente para dentro do app.</p>
+      <p class="modal-note" style="margin-top:8px"><b>Quando a extensão estiver publicada na Chrome Web Store</b>, este botão levará direto para a loja — é só clicar em "Adicionar ao Chrome".</p>
+      <p class="modal-note" style="margin-top:8px">Enquanto isso (versão de teste):</p>
+      <ol style="font-size:13px;color:#444;line-height:1.7;padding-left:18px;">
+        <li>Baixe a pasta da extensão (<b>escala-detector</b>).</li>
+        <li>Abra <b>chrome://extensions</b> e ligue o <b>Modo do desenvolvedor</b>.</li>
+        <li>Clique em <b>Carregar sem compactação</b> e selecione a pasta.</li>
+      </ol>
+      <div class="modal-actions"><button id="installOk" class="btn dark">Entendi</button></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
